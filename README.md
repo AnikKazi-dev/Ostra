@@ -56,11 +56,11 @@ embeddings, install `nomic-embed-text` before going offline.
 - Node.js 20 LTS or newer, with npm.
 - Microsoft Edge WebView2 Runtime.
 - Ollama for Windows, running at `http://127.0.0.1:11434`.
-- At least one local Ollama chat model. Ostra prefers `qwen3.5:4b`, then
-  `gemma4:12b`, otherwise it uses the first eligible local model.
+- At least one local Ollama chat model, such as `qwen3.5:4b` or
+  `gemma4:12b`.
 
-The RTX 4070 SUPER 12 GB is a suitable target, but Ostra does not require that
-GPU. Inference may be slower on other hardware.
+Ostra has been tested on an RTX 4070 SUPER with 12 GB of VRAM, but does not
+require that GPU. Inference may be slower on other hardware.
 
 ## Install and run
 
