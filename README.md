@@ -30,6 +30,18 @@ for its lawful basis, retention policy, access controls, and other obligations.
   two selected documents.
 - Remove a document from the local index using the delete button in the sidebar.
 
+## Screenshots
+
+These screenshots use fictional sample document names and excerpts.
+
+### Light theme
+
+![Ostra in Light theme](screenshots/light-mode.png)
+
+### Dark theme
+
+![Ostra in Dark theme](screenshots/dark-mode.png)
+
 Ollama `nomic-embed-text` is used when installed locally. Some Ollama chat models
 do not provide embedding vectors. When Ollama reports that embedding is
 unsupported, Ostra falls back to local hashed keyword vectors so indexing and
