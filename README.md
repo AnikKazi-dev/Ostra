@@ -123,6 +123,35 @@ python desktop.py
 The app starts a local API on an available loopback port and opens the Ostra
 desktop window. Keep Ollama running while using Ostra.
 
+## Build a Windows executable
+
+The packaged executable includes the Python application and built frontend.
+Ollama and the Microsoft Edge WebView2 Runtime remain separate requirements.
+
+Create and activate a virtual environment, then install the build dependencies:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-build.txt
+```
+
+Run the build script from the `ostra` directory. It installs frontend
+dependencies if needed, builds the frontend, and writes the one-file executable
+to `release\Ostra.exe`.
+
+```powershell
+.\build-release.ps1
+```
+
+The packaged app stores its Qdrant index under
+`%LOCALAPPDATA%\Ostra\ostra_data`. To start it, double-click `release\Ostra.exe`.
+Ollama must be running with at least one local chat model installed.
+
+Before redistributing the executable, review the licenses of its bundled
+dependencies. PyMuPDF is offered under AGPLv3 or a commercial license; Ostra's
+MIT license does not replace those dependency terms.
+
 ## Use the app
 
 1. Click **Select PDF Folder**, or enter the folder's full path and click **+**.
@@ -144,8 +173,9 @@ it does not open the PDF or highlight text inside a PDF viewer.
 
 ## Local data and privacy
 
-- The Qdrant database and embedding-backend marker are stored under
-  `ostra_data\` beside `desktop.py`.
+- In a source run, the Qdrant database and embedding-backend marker are stored
+  under `ostra_data\` beside `desktop.py`. The packaged app stores them under
+  `%LOCALAPPDATA%\Ostra\ostra_data`.
 - Original PDFs are read from their selected locations and are not copied into
   the Qdrant database. Extracted chunks and source paths are stored in the local
   index.
@@ -215,4 +245,5 @@ ostra/
 ## License
 
 Ostra is distributed under the MIT License. See [LICENSE](LICENSE) for the
-full license text.
+full license text. Third-party dependencies are licensed separately; see the
+executable distribution note above before redistributing a bundled build.

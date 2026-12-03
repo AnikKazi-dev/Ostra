@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 from backend.agents import run_pipeline
 from backend.config import (
-    DATA_DIR,
+    FRONTEND_DIR,
     CloudModelDenied,
     LocalModelUnavailable,
     choose_default_model,
@@ -151,6 +151,5 @@ async def query_endpoint(request: QueryRequest):
         raise HTTPException(status_code=502, detail=f"Local Ollama request failed: {exc}") from exc
 
 
-frontend_dist = DATA_DIR.parent / "frontend_dist"
-if frontend_dist.is_dir() and (frontend_dist / "index.html").is_file():
-    app.mount("/", StaticFiles(directory=str(frontend_dist), html=True), name="frontend")
+if FRONTEND_DIR.is_dir() and (FRONTEND_DIR / "index.html").is_file():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

@@ -1,4 +1,5 @@
 import os
+import sys
 
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["ANONYMIZED_TELEMETRY"] = "False"
@@ -10,8 +11,17 @@ from pathlib import Path
 
 import ollama
 
-ROOT_DIR = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT_DIR / "ostra_data"
+if getattr(sys, "frozen", False):
+    ROOT_DIR = Path(sys.executable).resolve().parent
+    BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", ROOT_DIR))
+    DATA_HOME = Path(os.environ.get("LOCALAPPDATA", ROOT_DIR)) / "Ostra"
+    DATA_DIR = DATA_HOME / "ostra_data"
+else:
+    ROOT_DIR = Path(__file__).resolve().parents[1]
+    BUNDLE_DIR = ROOT_DIR
+    DATA_DIR = ROOT_DIR / "ostra_data"
+
+FRONTEND_DIR = BUNDLE_DIR / "frontend_dist"
 QDRANT_DIR = DATA_DIR / "qdrant"
 OLLAMA_HOST = "http://127.0.0.1:11434"
 OLLAMA_CHAT_TIMEOUT = 300.0
