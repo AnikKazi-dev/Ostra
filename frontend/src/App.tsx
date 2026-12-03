@@ -164,7 +164,7 @@ function App() {
         (citation) =>
           citation.filename === filename.trim() && citation.page_num === Number(page),
       );
-      return index < 0 ? match : `[${match}](evidence:${index})`;
+      return index < 0 ? match : `[${match}](#evidence-${index})`;
     });
   }, [result]);
 
@@ -390,18 +390,31 @@ function App() {
                       remarkPlugins={[remarkGfm]}
                       components={{
                         a: ({ href, children }) => {
-                          const index = href?.startsWith("evidence:") ? Number(href.slice(9)) : -1;
-                          if (index >= 0 && result.citations[index]) {
+                          const prefix = "#evidence-";
+                          const index = href?.startsWith(prefix)
+                            ? Number(href.slice(prefix.length))
+                            : -1;
+                          const citation =
+                            Number.isInteger(index) && index >= 0
+                              ? result.citations[index]
+                              : undefined;
+                          if (citation) {
                             return (
                               <button
-                                onClick={() => setEvidence(result.citations[index])}
+                                type="button"
+                                aria-label={`Show evidence from ${citation.filename}, page ${citation.page_num}`}
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  event.stopPropagation();
+                                  setEvidence(citation);
+                                }}
                                 className="mx-0.5 inline-flex cursor-pointer items-center rounded-md border border-indigo-400/25 bg-indigo-400/10 px-1.5 py-0.5 text-[11px] font-medium text-indigo-200 no-underline hover:border-indigo-300/50 hover:bg-indigo-400/20"
                               >
                                 {children}
                               </button>
                             );
                           }
-                          return <a href={href}>{children}</a>;
+                          return <span>{children}</span>;
                         },
                       }}
                     >
